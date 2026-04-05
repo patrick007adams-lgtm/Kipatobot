@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KipatoBot — eTIMS Compliance Made Easy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0a0c10;
+      --surface: #111318;
+      --card:    #161a22;
+      --border:  #1f2430;
+      --accent:  #00e5a0;
+      --accent2: #0099ff;
+      --warn:    #ff6b35;
+      --text:    #e8eaf0;
+      --muted:   #6b7280;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(10,12,16,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent) !important;
+      color: #000 !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,229,160,0.08);
+      border: 1px solid rgba(0,229,160,0.2);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 800;
+      line-height: 1.1;
+      max-width: 800px;
+      margin-bottom: 24px;
+    }
+    .hero h1 span { color: var(--accent); }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 64px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .hero-stat-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; margin-top: 4px; }
+
+    /* SECTION */
+    section { padding: 80px 60px; max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(24px, 4vw, 40px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .section-title span { color: var(--accent); }
+    .section-sub { font-size: 14px; color: var(--muted); max-width: 500px; line-height: 1.8; margin-bottom: 48px; }
+
+    /* PROBLEM BANNER */
+    .problem-banner {
+      background: rgba(255,107,53,0.06);
+      border: 1px solid rgba(255,107,53,0.2);
+      border-radius: 12px;
+      padding: 32px 40px;
+      margin: 0 60px 80px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .problem-banner h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      color: var(--warn);
+      margin-bottom: 12px;
+    }
+    .problem-banner p { font-size: 13px; color: var(--muted); line-height: 1.8; }
+    .problem-banner strong { color: var(--text); }
+
+    /* FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+    .feature-card:hover { border-color: var(--accent); }
+    .feature-icon { font-size: 28px; margin-bottom: 16px; }
+    .feature-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .feature-desc { font-size: 12px; color: var(--muted); line-height: 1.8; }
+
+    /* HOW IT WORKS */
+    .steps { display: flex; flex-direction: column; gap: 20px; }
+    .step {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .step-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      opacity: 0.3;
+      min-width: 48px;
+    }
+    .step-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .step-desc { font-size: 12px; color: var(--muted); line-height: 1.8; }
+
+    /* PRICING */
+    .pricing-wrap {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px;
+      width: 300px;
+      position: relative;
+    }
+    .pricing-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(0,229,160,0.05), var(--card));
+    }
+    .pricing-badge {
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #000;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+    }
+    .pricing-plan { font-size: 11px; color: var(--muted); letter-spacing: 2px; margin-bottom: 12px; }
+    .pricing-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .pricing-price span { font-size: 14px; color: var(--muted); font-weight: 400; }
+    .pricing-desc { font-size: 12px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
+    .pricing-features { list-style: none; margin-bottom: 32px; display: flex; flex-direction: column; gap: 10px; }
+    .pricing-features li { font-size: 12px; color: var(--muted); display: flex; gap: 10px; }
+    .pricing-features li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+    .btn-full { width: 100%; text-align: center; display: block; }
+
+    /* TESTIMONIAL */
+    .testimonials { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .testimonial {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+    }
+    .testimonial-text { font-size: 13px; color: var(--text); line-height: 1.8; margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { font-size: 11px; color: var(--accent); letter-spacing: 1px; }
+    .testimonial-role { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* CTA */
+    .cta-section {
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,153,255,0.06) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .cta-section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .cta-section h2 span { color: var(--accent); }
+    .cta-section p { font-size: 14px; color: var(--muted); margin-bottom: 36px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .footer-logo { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--accent); font-size: 16px; }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0 60px; }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .testimonials { grid-template-columns: 1fr; }
+      .problem-banner { margin: 0 20px 60px; padding: 24px; }
+      footer { padding: 24px 20px; flex-direction: column; gap: 12px; text-align: center; }
+      .divider { margin: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KipatoBot</div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="/login" class="nav-cta">LOGIN →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <div class="dot"></div>
+    KRA eTIMS COMPLIANT — JANUARY 2026 MANDATE
+  </div>
+  <h1>eTIMS Compliance<br/>for <span>Kenyan Businesses</span></h1>
+  <p>Stop worrying about KRA penalties. KipatoBot automates your eTIMS invoice submission, VAT calculation, and compliance reporting — so you focus on running your business.</p>
+  <div class="hero-btns">
+    <a href="#pricing" class="btn btn-primary">START FOR KES 999/MONTH →</a>
+    <a href="#how" class="btn btn-outline">SEE HOW IT WORKS</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-val">16%</div>
+      <div class="hero-stat-label">VAT AUTO-CALCULATED</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">&lt;5s</div>
+      <div class="hero-stat-label">eTIMS SUBMISSION TIME</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">KES 0</div>
+      <div class="hero-stat-label">KRA PENALTY RISK</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">24/7</div>
+      <div class="hero-stat-label">AI TAX ASSISTANT</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<div class="problem-banner">
+  <h3>⚠️ The January 2026 KRA Mandate Is Here</h3>
+  <p>
+    <strong>Every Kenyan business must now submit invoices through eTIMS</strong> before filing tax returns.
+    Non-compliance means your returns get rejected — and KRA penalties follow.
+    Most accountants are still doing this manually, wasting hours every week.
+    <strong>KipatoBot automates the entire process.</strong>
+  </p>
+</div>
+
+<hr class="divider"/>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-tag">FEATURES</div>
+  <h2 class="section-title">Everything you need to stay <span>KRA compliant</span></h2>
+  <p class="section-sub">Built specifically for Kenyan accountants and SMEs who need eTIMS compliance without the complexity.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🧾</div>
+      <div class="feature-title">Auto Invoice Submission</div>
+      <div class="feature-desc">Create an invoice and KipatoBot submits it to KRA eTIMS automatically. Get result codes instantly — 000 means success.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧮</div>
+      <div class="feature-title">VAT Calculator</div>
+      <div class="feature-desc">16% VAT calculated automatically on every invoice. No manual errors. Taxable amount and VAT split shown clearly.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <div class="feature-title">AI Tax Assistant</div>
+      <div class="feature-desc">Ask any eTIMS or KRA question and get an instant answer. No more calling KRA helplines or waiting for your accountant.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <div class="feature-title">Compliance Dashboard</div>
+      <div class="feature-desc">See all your invoices, submission statuses, and VAT totals in one clean dashboard. Always audit-ready.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <div class="feature-title">M-Pesa Integration</div>
+      <div class="feature-desc">M-Pesa payment code (04) supported natively. Automatically tagged on every invoice submitted to KRA.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Secure & Private</div>
+      <div class="feature-desc">Your KRA PIN and business data is encrypted. We never share your financial data with third parties.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-tag">HOW IT WORKS</div>
+  <h2 class="section-title">Up and running in <span>3 steps</span></h2>
+  <p class="section-sub">No technical knowledge needed. If you can fill a form, you can use KipatoBot.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div>
+        <div class="step-title">Create your account</div>
+        <div class="step-desc">Sign up with your business name and KRA PIN. Takes less than 2 minutes. No credit card required to start.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div>
+        <div class="step-title">Add your invoices</div>
+        <div class="step-desc">Enter customer name and amount. KipatoBot calculates VAT automatically and submits to KRA eTIMS in under 5 seconds.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div>
+        <div class="step-title">Stay compliant effortlessly</div>
+        <div class="step-desc">Your dashboard tracks every submission. Green means submitted. When it's time to file returns, everything is already done.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-tag">PRICING</div>
+  <h2 class="section-title">Simple, <span>affordable</span> pricing</h2>
+  <p class="section-sub">One plan. Everything included. Cancel anytime.</p>
+  <div class="pricing-wrap">
+    <div class="pricing-card">
+      <div class="pricing-plan">BASIC</div>
+      <div class="pricing-price">Free <span>/ forever</span></div>
+      <div class="pricing-desc">Try KipatoBot with no commitment.</div>
+      <ul class="pricing-features">
+        <li>Up to 5 invoices/month</li>
+        <li>eTIMS submission</li>
+        <li>VAT calculator</li>
+        <li>Basic dashboard</li>
+      </ul>
+      <a href="/login" class="btn btn-outline btn-full">GET STARTED FREE</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-badge">MOST POPULAR</div>
+      <div class="pricing-plan">PRO</div>
+      <div class="pricing-price">999 <span>KES/month</span></div>
+      <div class="pricing-desc">For accountants and growing SMEs.</div>
+      <ul class="pricing-features">
+        <li>Unlimited invoices</li>
+        <li>Auto eTIMS submission</li>
+        <li>AI Tax Assistant (24/7)</li>
+        <li>Analytics & reports</li>
+        <li>M-Pesa payment support</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="/login" class="btn btn-primary btn-full">START FOR KES 999 →</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-tag">EARLY USERS</div>
+  <h2 class="section-title">Trusted by Kenyan <span>accountants</span></h2>
+  <p class="section-sub">Join businesses already staying compliant with KipatoBot.</p>
+  <div class="testimonials">
+    <div class="testimonial">
+      <div class="testimonial-text">"Before KipatoBot I was manually submitting invoices to eTIMS one by one. Now it's automatic. I save at least 3 hours every week."</div>
+      <div class="testimonial-author">JANE M.</div>
+      <div class="testimonial-role">Certified Accountant, Nairobi</div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-text">"The AI assistant explained the eTIMS result codes to me clearly. I finally understand what 000, 888 and 999 mean and how to fix errors."</div>
+      <div class="testimonial-author">PETER K.</div>
+      <div class="testimonial-role">SME Owner, Mombasa</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to be <span>KRA compliant?</span></h2>
+  <p>Join Kenyan businesses using KipatoBot. Start free, upgrade when ready.</p>
+  <a href="/login" class="btn btn-primary">GET STARTED TODAY →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KipatoBot</div>
+  <div>Built in Kenya 🇰🇪 — eTIMS Compliant</div>
+  <div>© 2026 KipatoBot. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
+
+
+    

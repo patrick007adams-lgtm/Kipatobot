@@ -1,0 +1,110 @@
+body {
+    font-family: 'Segoe UI',  sans-serif;
+    background-color: #f0f2f5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+th {
+    background-color: #007bff;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.status-green { color: #28a745; font-weight: bold; }
+.status-red { color: #dc3545; font-weight: bold; }
+
+.form-container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border: 1px solid #add;
+}
+
+.form-container input, .form-container select {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width:200px;
+}
+
+.form-container button {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.form-container button:hover {
+    background-color: #218838;
+}
+
+.search-container {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.search-container {
+    padding: 10px;
+    width: 300px;
+    border: 1px solid #007bff;
+    border-radius: 4px;
+}
+
+.clear-btn {
+    margin-left: 10px;
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+}
+
+.summary-card {
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summary-card span {
+    font-family: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.download-btn {
+    background-color: #f39c12;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.9em;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background-color: #e67e22;
+}

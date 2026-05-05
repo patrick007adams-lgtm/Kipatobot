@@ -220,6 +220,16 @@
   </div>
 
   <div class="login-card">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %} 
+        {% for category, message in messages %}
+        <div class="error-box">
+          {{ message }}
+        </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    
     <div class="card-title">Create an <span>account</span></div>
     <div class="card-sub">Start your free KipatoBot account today.No credit card required</div>
 

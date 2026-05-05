@@ -22,3 +22,17 @@ class User(db.Model):
 
     def __repr__(self):
         return f'<User {self.username}>'
+    
+class Profile(db.Model):
+    __tablename__ = 'profile'
+    id            = db.Column(db.Integer, primary_key=True)
+    user_id       = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    business_name = db.Column(db.String(100), default='')
+    kra_pin       = db.Column(db.String(20), default='')
+    etims_device  = db.Column(db.String(50), default='')
+    country       = db.Column(db.String(50), default='')
+    phone         = db.Column(db.String(20), default='')
+    email         = db.Column(db.String(100), default='')
+
+    def __repr__(self):
+        return f'<Profile {self.business_name}>'

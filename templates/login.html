@@ -220,6 +220,16 @@
   </div>
 
   <div class="login-card">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+        <div class="error-box">
+          {{ message }}
+        </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    
     <div class="card-title">Welcome <span>back</span></div>
     <div class="card-sub">Sign in to your KipatoBot account to manage your eTIMS compliance.</div>
 

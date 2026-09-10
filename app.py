@@ -101,10 +101,10 @@ def dashboard():
     total_vat = sum(inv.tax_amount for inv in invoices)
 
     return render_template('dashboard.html',
-                           invoices=invoices,
-                           total_kes=total_kes,
-                           total_vat=total_vat,
-                           search=search)
+        invoices=invoices,
+        total_kes=total_kes,
+        total_vat=total_vat,
+        search=search)
         
 
 
@@ -148,7 +148,7 @@ def chat():
     user_message = request.json.get('message', '')
     try:
         response = client.models.generate_content(
-            model='gemini-2.0-flash',
+            model='gemini-3.6-flash',
             contents=user_message
         )
         reply = response.candidates[0].content.parts[0].text
